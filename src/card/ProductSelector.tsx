@@ -1,18 +1,59 @@
+import { useState } from 'react';
 import type { Product } from '../types';
 import './Card.css';
 
 const ProductSelector = ({
-    products,
-    selectedId,
-    onSelectionChange,
-    title = "Choose Your Treatment"
+    image1,
+    image2,
+    image3,
+    image4
 }: {
-    products: Product[];
-    selectedId: string;
-    onSelectionChange: (id: string) => void;
-    title?: string;
+    image1: string;
+    image2: string;
+    image3: string;
+    image4: string;
 }) => {
-    if (!products || products.length === 0) {
+    const sampleProducts: Product[] = [
+        {
+            id: 'tirzepatide-injection',
+            title: 'Tirzepatide Injection',
+            description: 'Once-weekly injectable therapy promoting significant weight loss, improved metabolic health, and appetite reduction.',
+            price: 299,
+            image: image1,
+            isBestseller: true
+        },
+        {
+            id: 'semaglutide-injection',
+            title: 'Semaglutide Injection',
+            description: 'Once-weekly injectable GLP-1 treatment for meaningful and lasting weight loss results.',
+            price: 199,
+            image: image2,
+            isBestseller: false
+        },
+        {
+            id: 'tirzepatide-tablets',
+            title: 'Tirzepatide Oral Tablets',
+            description: 'Convenient once-daily tablets supporting appetite regulation and sustainable weight management without injections.',
+            price: 299,
+            image: image3,
+            isBestseller: false
+        },
+        {
+            id: 'semaglutide-tablets',
+            title: 'Semaglutide Oral Tablets',
+            description: 'Easy-to-take GLP-1 therapy that curbs hunger, slows digestion, and supports long-term weight loss.',
+            price: 199,
+            image: image4,
+            isBestseller: false
+        }
+    ];
+    const [selectedProductId, setSelectedProductId] = useState(sampleProducts[0].id);
+
+    const handleSelectionChange = (productid: string) => {
+        setSelectedProductId(productid);
+    };
+
+    if (!sampleProducts || sampleProducts.length === 0) {
         return null;
     }
 
@@ -20,19 +61,20 @@ const ProductSelector = ({
     //     return `As low as $${priceValue}/month`;
     // };
 
+
     return (
         <div className="product-selector">
-            <h2 className="product-selector__title">{title}</h2>
+            <h2 className="product-selector__title">Choose Your Treatment</h2>
             <div className="product-selector__list">
-                {products.map((product) => {
+                {sampleProducts.map((product: Product) => {
                     const { id, title, description, price, image, isBestseller } = product;
-                    const isSelected = product.id === selectedId;
+                    const isSelected = product.id === selectedProductId;
 
                     return (
                         <div
                             key={id}
                             className={`selection-card ${isSelected ? 'selection-card--selected' : ''}`}
-                            onClick={() => onSelectionChange(id)}
+                            onClick={() => handleSelectionChange(id)}
                             role="button"
                             tabIndex={0}
                         >
